@@ -1,6 +1,6 @@
 # BudgiePay for Laravel
 
-[BudgiePay](https://budgiepay.online) for Laravel 10, 11 and 12: a configured client, a `BudgiePay` facade, and a webhook route that verifies signatures and fires Laravel events.
+[BudgiePay](https://budgiepay.online) for Laravel (tested on 12 and 13): a configured client, a `BudgiePay` facade, and a webhook route that verifies signatures and fires Laravel events.
 
 ## Install
 
@@ -14,7 +14,7 @@ Add both repositories to your app's `composer.json` (Composer only reads reposit
 ```
 
 ```bash
-composer require budgiepay/budgiepay-laravel:^0.1
+composer require budgiepay/budgiepay-laravel:^0.1.1
 ```
 
 The service provider and facade register themselves. Add to `.env`:

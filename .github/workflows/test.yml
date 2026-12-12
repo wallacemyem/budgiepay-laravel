@@ -6,8 +6,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - { php: '8.2', laravel: '11.*' }
           - { php: '8.3', laravel: '12.*' }
+          - { php: '8.4', laravel: '13.*' }
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2

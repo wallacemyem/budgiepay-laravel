@@ -3,23 +3,51 @@
   "description": "BudgiePay for Laravel: a configured client, a facade, and a verified webhook route that fires Laravel events.",
   "type": "library",
   "license": "MIT",
-  "keywords": ["budgiepay", "laravel", "usdt", "usdc", "stablecoin", "payments", "webhooks"],
+  "keywords": [
+    "budgiepay",
+    "laravel",
+    "usdt",
+    "usdc",
+    "stablecoin",
+    "payments",
+    "webhooks"
+  ],
   "homepage": "https://budgiepay.online/developers",
   "require": {
-    "php": ">=8.1",
+    "php": ">=8.2",
     "budgiepay/budgiepay-php": "^0.1",
-    "illuminate/support": "^10.0|^11.0|^12.0",
-    "illuminate/http": "^10.0|^11.0|^12.0",
-    "illuminate/routing": "^10.0|^11.0|^12.0"
+    "illuminate/support": "^11.0|^12.0|^13.0",
+    "illuminate/http": "^11.0|^12.0|^13.0",
+    "illuminate/routing": "^11.0|^12.0|^13.0"
   },
-  "require-dev": { "orchestra/testbench": "^8.0|^9.0|^10.0", "phpunit/phpunit": "^10.5|^11.0" },
-  "repositories": [{ "type": "vcs", "url": "https://github.com/wallacemyem/budgiepay-php" }],
-  "autoload": { "psr-4": { "BudgiePay\\Laravel\\": "src/" } },
-  "autoload-dev": { "psr-4": { "BudgiePay\\Laravel\\Tests\\": "tests/" } },
+  "require-dev": {
+    "orchestra/testbench": "^9.0|^10.0|^11.0",
+    "phpunit/phpunit": "^10.5|^11.0"
+  },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/wallacemyem/budgiepay-php"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "BudgiePay\\Laravel\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "BudgiePay\\Laravel\\Tests\\": "tests/"
+    }
+  },
   "extra": {
     "laravel": {
-      "providers": ["BudgiePay\\Laravel\\BudgiePayServiceProvider"],
-      "aliases": { "BudgiePay": "BudgiePay\\Laravel\\Facades\\BudgiePay" }
+      "providers": [
+        "BudgiePay\\Laravel\\BudgiePayServiceProvider"
+      ],
+      "aliases": {
+        "BudgiePay": "BudgiePay\\Laravel\\Facades\\BudgiePay"
+      }
     }
   },
   "minimum-stability": "dev",
