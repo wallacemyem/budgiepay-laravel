@@ -1,18 +1,28 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  # Every Monday: install the newest Laravel and run the tests, so a new release is caught right away.
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - { php: '8.3', laravel: '12.*' }
-          - { php: '8.4', laravel: '13.*' }
+          - { name: 'Laravel 12 (oldest supported)', php: '8.3', laravel: '12.*' }
+          - { name: 'Latest Laravel', php: '8.4', laravel: '' }
+    name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-      - run: composer require "illuminate/support:${{ matrix.laravel }}" --no-update --no-interaction
-      - run: composer update --no-interaction
+      - if: matrix.laravel != ''
+        run: composer require "illuminate/support:${{ matrix.laravel }}" --no-update --no-interaction
+      - run: composer update --no-interaction --prefer-stable
+      - run: composer show laravel/framework | grep ^versions
       - run: vendor/bin/phpunit tests
