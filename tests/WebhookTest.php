@@ -34,6 +34,15 @@ final class WebhookTest extends TestCase
         ], $body);
     }
 
+    public function testRotationAcceptsEitherSecret(): void
+    {
+        $this->app['config']->set('budgiepay.webhook_secret', 'whsec_new, whsec_test');
+        $body = json_encode(['id' => 'evt_9', 'type' => 'payment.confirming', 'data' => ['status' => 'confirming']]);
+        $this->deliver($body, time())->assertOk();
+        $this->deliver($body, time(), 'whsec_new')->assertOk();
+        $this->deliver($body, time(), 'whsec_other')->assertStatus(400);
+    }
+
     public function testPaidPaymentFiresEvents(): void
     {
         Event::fake();

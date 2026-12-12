@@ -4,7 +4,8 @@ return [
     // An API key from the BudgiePay dashboard (API keys & webhooks), e.g. bk_live_…
     'api_key' => env('BUDGIEPAY_API_KEY'),
 
-    // The signing secret shown when you add a webhook endpoint.
+    // The signing secret shown when you add a webhook endpoint. While you
+    // rotate it, list both, comma-separated: "whsec_new,whsec_old".
     'webhook_secret' => env('BUDGIEPAY_WEBHOOK_SECRET'),
 
     // Where the webhook route is mounted. Set to null to register your own.

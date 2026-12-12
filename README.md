@@ -14,7 +14,7 @@ Add both repositories to your app's `composer.json` (Composer only reads reposit
 ```
 
 ```bash
-composer require budgiepay/budgiepay-laravel:^0.1.2
+composer require budgiepay/budgiepay-laravel:^0.2
 ```
 
 The service provider and facade register themselves. Add to `.env`:
@@ -46,6 +46,14 @@ return redirect()->away(BudgiePay::checkoutUrl($payment));
 ## Webhooks
 
 In the dashboard add an endpoint pointing at `https://your-app.com/budgiepay/webhook` and paste its signing secret into `BUDGIEPAY_WEBHOOK_SECRET`. The route is registered for you without CSRF or session middleware; the signature is the check. Change the path with `BUDGIEPAY_WEBHOOK_PATH`, or set it to an empty value to register your own.
+
+**Rotating the webhook secret:** set `BUDGIEPAY_WEBHOOK_SECRET=whsec_new,whsec_old` while the old secret may still sign deliveries, then remove the old one.
+
+**Handling webhooks safely:**
+- Treat a webhook as a sign that the payment changed: fetch it with `BudgiePay::getPayment($id)` (in a queued listener) and act on its current state. Retries mean an older event can arrive after a newer one.
+- Only move an order forward. A paid order never goes back to unpaid because a late event says so.
+- Record the event `id` with a unique constraint *before* side effects, and treat a conflict as already handled.
+- Answer 200 quickly and do slow work (emails, fulfilment) in a queue, so a slow handler does not time out and get the event delivered again.
 
 Listen for the events:
 

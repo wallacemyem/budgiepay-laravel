@@ -16,15 +16,16 @@ class WebhookController
 {
     public function __invoke(Request $request): Response
     {
-        $secret = (string) config('budgiepay.webhook_secret');
-        if ($secret === '') {
+        // Several secrets, comma-separated, while rotating: "new,old".
+        $secrets = array_values(array_filter(array_map('trim', explode(',', (string) config('budgiepay.webhook_secret')))));
+        if ($secrets === []) {
             return new Response('Webhook secret not configured', 500);
         }
         try {
             $event = Webhook::verify(
                 $request->getContent(),
                 $request->header('Budgie-Signature'),
-                $secret,
+                $secrets,
                 (int) config('budgiepay.webhook_tolerance', 300),
             );
         } catch (WebhookSignatureException $e) {
