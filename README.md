@@ -14,7 +14,7 @@ Add both repositories to your app's `composer.json` (Composer only reads reposit
 ```
 
 ```bash
-composer require budgiepay/budgiepay-laravel:^0.2
+composer require budgiepay/budgiepay-laravel:^0.3
 ```
 
 The service provider and facade register themselves. Add to `.env`:
@@ -42,6 +42,16 @@ $order->update(['budgiepay_id' => $payment['id']]);
 
 return redirect()->away(BudgiePay::checkoutUrl($payment));
 ```
+
+## Demo mode
+
+Build and test without real money: put a **Demo** key (it starts with `bk_test_`) in `BUDGIEPAY_API_KEY`. Demo payments get no address and never move funds; you finish them yourself, and your webhook route gets the same events as for a real payment:
+
+```php
+BudgiePay::simulatePayment($payment['id'], 'paid'); // or 'overpaid', 'expired'
+```
+
+The hosted payment page of a demo payment has the same buttons. Payments carry `livemode => false`. When you are ready, swap in a **Live** key (`bk_live_`); nothing else changes.
 
 ## Webhooks
 

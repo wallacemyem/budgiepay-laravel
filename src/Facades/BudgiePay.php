@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Facade;
  * @method static array getPayment(string $id)
  * @method static array listPayments(array $query = [])
  * @method static array cancelPayment(string $id)
+ * @method static array simulatePayment(string $id, string $outcome)
+ * @method static bool isDemo()
  * @method static string checkoutUrl(array $payment)
  * @method static array createPaymentLink(array $params)
  * @method static array listPaymentLinks()
