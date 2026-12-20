@@ -47,7 +47,7 @@ final class WebhookTest extends TestCase
     {
         Event::fake();
         $body = json_encode(['id' => 'evt_1', 'type' => 'payment.paid', 'data' => ['status' => 'paid', 'reference' => 'order-1']]);
-        $this->deliver($body, time())->assertOk();
+        $this->deliver($body, time())->assertOk()->assertExactJson(['received' => true]);
         Event::assertDispatched(WebhookReceived::class, fn ($e) => $e->type() === 'payment.paid');
         Event::assertDispatched(PaymentSucceeded::class, fn ($e) => $e->payment['reference'] === 'order-1');
     }

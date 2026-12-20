@@ -36,6 +36,7 @@ class WebhookController
         if (str_starts_with((string) ($event['type'] ?? ''), 'payment.') && Client::isFinal($event['data'] ?? [])) {
             event(new PaymentSucceeded($event['data'], $event));
         }
-        return new Response('', 200);
+        // BudgiePay counts a delivery only with a JSON reply.
+        return new Response('{"received":true}', 200, ['Content-Type' => 'application/json']);
     }
 }
